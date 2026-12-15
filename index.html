@@ -25,6 +25,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
   border-bottom: 1px solid #333;
   position: sticky;
   top: 0;
@@ -39,35 +40,167 @@ header {
   color: #d5ae65;
 }
 
+.header-info {
+  flex: 1;
+  text-align: center;
+}
+
+.header-info h1 {
+  color: #d5ae65;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.header-info p {
+  margin-top: 5px;
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
 header a {
   color: white;
   text-decoration: none;
   font-weight: bold;
 }
 
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(135deg, #191919, #35291b);
-}
-
-.hero h1 {
-  font-size: 46px;
+.admin-toggle {
+  background: transparent;
   color: #d5ae65;
-  margin-bottom: 18px;
-  letter-spacing: 4px;
+  border: 1px solid #d5ae65;
+  border-radius: 5px;
+  padding: 9px 13px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.hero p {
-  color: #ccc;
-  line-height: 1.8;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.hero .subtitle {
-  margin-top: 12px;
+.admin-panel {
+  display: none;
+  margin: 35px 7% 0;
+  padding: 25px;
+  background: #1c1c1c;
+  border: 1px solid #d5ae65;
+  border-radius: 12px;
+}
+
+.admin-login {
+  display: none;
+  max-width: 430px;
+  margin: 35px auto 0;
+  padding: 25px;
+  background: #1c1c1c;
+  border: 1px solid #d5ae65;
+  border-radius: 12px;
+}
+
+.admin-login h2 {
   color: #d5ae65;
-  letter-spacing: 2px;
-  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.admin-login input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #292929;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.admin-login button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #d5ae65;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-panel h2 {
+  color: #d5ae65;
+  margin-bottom: 20px;
+}
+
+.admin-panel form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-panel input,
+.admin-panel textarea {
+  width: 100%;
+  padding: 12px;
+  background: #292929;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.admin-panel textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.admin-panel .wide {
+  grid-column: 1 / -1;
+}
+
+.admin-panel button {
+  padding: 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #d5ae65;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-panel .secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #555;
+}
+
+.delete-product {
+  display: none;
+  margin-top: 10px;
+  background: #9d3838;
+  color: white;
+}
+
+.edit-product {
+  display: none;
+  margin-top: 10px;
+  background: #355f77;
+  color: white;
+}
+
+.edit-product:hover {
+  background: #477f9f;
+}
+
+.admin-unlocked .edit-product {
+  display: block;
+}
+
+.delete-product:hover {
+  background: #c44a4a;
+}
+
+.admin-unlocked .delete-product {
+  display: block;
 }
 
 .section {
@@ -274,10 +407,6 @@ footer {
 }
 
 @media(max-width:600px) {
-  .hero h1 {
-    font-size: 32px;
-  }
-
   .section {
     padding: 35px 5%;
   }
@@ -319,6 +448,45 @@ footer {
 
   header {
     padding: 18px 5%;
+    flex-wrap: wrap;
+  }
+
+  .header-info {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .header-info h1 {
+    font-size: 18px;
+  }
+
+  .header-info p {
+    font-size: 10px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .admin-toggle {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .admin-panel {
+    margin: 25px 5% 0;
+  }
+
+  .admin-login {
+    margin: 25px 5% 0;
+  }
+
+  .admin-panel form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-panel .wide {
+    grid-column: auto;
   }
 
   .logo {
@@ -332,17 +500,39 @@ footer {
 
 <header>
   <div class="logo">DANISH CENTER</div>
-  <a href="#cart">
-    🛒 Cart (<span id="count">0</span>)
-  </a>
+  <div class="header-info">
+    <h1>Discover Your Signature Fragrance</h1>
+    <p>LUXURY PERFUMES | EXCLUSIVE COLLECTION | TIMELESS ELEGANCE</p>
+  </div>
+  <div class="header-actions">
+    <button class="admin-toggle" type="button" onclick="showAdminLogin()">
+      Admin
+    </button>
+    <a href="#cart">
+      🛒 Cart (<span id="count">0</span>)
+    </a>
+  </div>
 </header>
 
-<section class="hero">
-  <h1>DANISH CENTER</h1>
-  <p>Discover Your Signature Fragrance</p>
-  <p class="subtitle">
-    LUXURY PERFUMES | EXCLUSIVE COLLECTION | TIMELESS ELEGANCE
-  </p>
+<section class="admin-login" id="adminLogin">
+  <h2>Admin Login</h2>
+  <form onsubmit="loginAdmin(event)">
+    <input id="adminUsername" type="text" placeholder="Username" autocomplete="username" required>
+    <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit">LOGIN</button>
+  </form>
+</section>
+
+<section class="admin-panel" id="adminPanel">
+  <h2>Manage Products</h2>
+  <form id="productForm" onsubmit="addProduct(event)">
+    <input id="productName" type="text" placeholder="Product name" maxlength="80" required>
+    <input id="productPrice" type="number" placeholder="Price" min="0.01" step="0.01" required>
+    <textarea id="productDescription" class="wide" placeholder="Description" maxlength="300" required></textarea>
+    <input id="productImage" class="wide" type="url" placeholder="Photo URL" required>
+    <button type="submit">ADD PRODUCT</button>
+    <button class="secondary" type="button" onclick="lockAdmin()">LOCK ADMIN</button>
+  </form>
 </section>
 
 <section class="section">
@@ -433,9 +623,13 @@ const STORE = {
   currency: "USD"
 };
 
+const ADMIN_USERNAME = "danish";
+const ADMIN_PASSWORD = "danish";
+const PRODUCT_STORAGE_KEY = "danish-center-products";
+
 // Product catalogue
 
-const products = [
+const defaultProducts = [
   {
     id: 1,
     name: "DM Signature",
@@ -462,7 +656,7 @@ const products = [
     name: "Midnight Noir",
     description: "Deep, mysterious and sophisticated scent.",
     price: 64.99,
-    image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"
+    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"
   },
   {
     id: 5,
@@ -504,7 +698,7 @@ const products = [
     name: "Imperial Gold",
     description: "Premium statement fragrance for special occasions.",
     price: 79.99,
-    image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"
+    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"
   },
   {
     id: 11,
@@ -525,7 +719,7 @@ const products = [
     name: "White Jasmine",
     description: "Soft jasmine petals with a luminous floral heart.",
     price: 46.99,
-    image: "https://images.unsplash.com/photo-1595150282230-9b2b4c3b4a0b?w=600"
+    image: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=600"
   },
   {
     id: 14,
@@ -546,7 +740,7 @@ const products = [
     name: "Peony Whisper",
     description: "Delicate peony and rose in a graceful composition.",
     price: 43.99,
-    image: "https://images.unsplash.com/photo-1585652735879-5c0a9a3c6b7f?w=600"
+    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"
   },
   {
     id: 17,
@@ -578,6 +772,39 @@ const products = [
   }
 ];
 
+let products = loadProducts();
+let adminUnlocked = false;
+
+function loadProducts() {
+  const savedProducts = localStorage.getItem(PRODUCT_STORAGE_KEY);
+
+  if (!savedProducts) return [...defaultProducts];
+
+  try {
+    const parsedProducts = JSON.parse(savedProducts);
+
+    if (!Array.isArray(parsedProducts) ||
+        !parsedProducts.every(isValidProduct)) {
+      throw new Error("Saved products have an invalid format.");
+    }
+
+    return parsedProducts;
+  } catch (error) {
+    console.error("Could not load saved products:", error);
+    alert("Saved products could not be loaded. The original catalogue was restored.");
+    return [...defaultProducts];
+  }
+}
+
+function isValidProduct(product) {
+  return product &&
+    Number.isFinite(product.id) &&
+    typeof product.name === "string" &&
+    typeof product.description === "string" &&
+    Number.isFinite(product.price) &&
+    typeof product.image === "string";
+}
+
 // Shopping cart
 
 let cart = [];
@@ -607,6 +834,10 @@ function renderProducts() {
     image.src = p.image;
     image.alt = p.name;
     image.loading = "lazy";
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = createFallbackImage(p.name);
+    };
 
     const content = document.createElement("div");
     content.className = "card-content";
@@ -626,10 +857,186 @@ function renderProducts() {
     button.textContent = "ADD TO CART";
     button.onclick = () => addToCart(p.id);
 
-    content.append(title, description, price, button);
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-product";
+    deleteButton.textContent = "DELETE PRODUCT";
+    deleteButton.onclick = () => deleteProduct(p.id);
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "edit-product";
+    editButton.textContent = "EDIT PRICE";
+    editButton.onclick = () => editProductPrice(p.id);
+
+    content.append(title, description, price, button, editButton, deleteButton);
     card.append(image, content);
     container.appendChild(card);
   });
+}
+
+function createFallbackImage(name) {
+  const safeName = name.replace(/[<>&"']/g, "");
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">' +
+    '<rect width="100%" height="100%" fill="#292929"/>' +
+    '<circle cx="300" cy="240" r="105" fill="#d5ae65" opacity=".25"/>' +
+    '<path d="M240 205h120v190H240z" fill="#d5ae65"/>' +
+    '<rect x="270" y="155" width="60" height="50" rx="8" fill="#d5ae65"/>' +
+    '<text x="300" y="445" fill="#fff" font-family="Arial" font-size="28" ' +
+    'text-anchor="middle">' + safeName + "</text></svg>";
+
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function saveProducts() {
+  try {
+    localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(products));
+    return true;
+  } catch (error) {
+    console.error("Could not save products:", error);
+    alert("The product change could not be saved in this browser.");
+    return false;
+  }
+}
+
+function showAdminLogin() {
+  if (adminUnlocked) {
+    document.getElementById("adminPanel").style.display = "block";
+    return;
+  }
+
+  const login = document.getElementById("adminLogin");
+  login.style.display = login.style.display === "block" ? "none" : "block";
+}
+
+function loginAdmin(event) {
+  event.preventDefault();
+
+  const username = document.getElementById("adminUsername").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
+    document.getElementById("adminPassword").value = "";
+    alert("Incorrect username or password. Product management is unavailable.");
+    return;
+  }
+
+  adminUnlocked = true;
+  document.body.classList.add("admin-unlocked");
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+  document.querySelector(".admin-toggle").textContent = "Admin Unlocked";
+  event.currentTarget.reset();
+}
+
+function lockAdmin() {
+  adminUnlocked = false;
+  document.body.classList.remove("admin-unlocked");
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminPanel").style.display = "none";
+  document.querySelector(".admin-toggle").textContent = "Admin";
+  document.getElementById("productForm").reset();
+}
+
+function addProduct(event) {
+  event.preventDefault();
+
+  if (!adminUnlocked) {
+    alert("Enter the admin key before adding a product.");
+    return;
+  }
+
+  const name = document.getElementById("productName").value.trim();
+  const description = document.getElementById("productDescription").value.trim();
+  const price = Number(document.getElementById("productPrice").value);
+  const image = document.getElementById("productImage").value.trim();
+
+  if (!name || !description || !image || !Number.isFinite(price) || price <= 0) {
+    alert("Please enter valid product details.");
+    return;
+  }
+
+  const newProduct = {
+    id: Date.now(),
+    name,
+    description,
+    price,
+    image
+  };
+
+  products.push(newProduct);
+
+  if (!saveProducts()) {
+    products.pop();
+    return;
+  }
+
+  renderProducts();
+  event.currentTarget.reset();
+  alert("Product added.");
+}
+
+function editProductPrice(id) {
+  if (!adminUnlocked) {
+    alert("Log in before editing a product.");
+    return;
+  }
+
+  const product = products.find(item => item.id === id);
+
+  if (!product) return;
+
+  const input = prompt(
+    'Enter a new price for "' + product.name + '":',
+    product.price.toFixed(2)
+  );
+
+  if (input === null) return;
+
+  const newPrice = Number(input);
+
+  if (!Number.isFinite(newPrice) || newPrice <= 0) {
+    alert("Enter a valid price greater than zero.");
+    return;
+  }
+
+  const previousPrice = product.price;
+  product.price = Math.round(newPrice * 100) / 100;
+
+  if (!saveProducts()) {
+    product.price = previousPrice;
+    return;
+  }
+
+  renderProducts();
+  updateCart();
+}
+
+function deleteProduct(id) {
+  if (!adminUnlocked) {
+    alert("Enter the admin key before deleting a product.");
+    return;
+  }
+
+  const product = products.find(item => item.id === id);
+
+  if (!product ||
+      !confirm('Delete "' + product.name + '"?')) {
+    return;
+  }
+
+  const previousProducts = products;
+  products = products.filter(item => item.id !== id);
+
+  if (!saveProducts()) {
+    products = previousProducts;
+    return;
+  }
+
+  renderProducts();
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
 }
 
 // Add product to cart
