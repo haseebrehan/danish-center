@@ -115,6 +115,13 @@ header a {
   font: inherit;
 }
 
+.admin-login label {
+  display: block;
+  margin-bottom: 6px;
+  color: #ddd;
+  font-weight: bold;
+}
+
 .admin-login button {
   width: 100%;
   padding: 12px;
@@ -517,8 +524,10 @@ footer {
 <section class="admin-login" id="adminLogin">
   <h2>Admin Login</h2>
   <form onsubmit="loginAdmin(event)">
-    <input id="adminUsername" type="text" placeholder="Username" autocomplete="username" required>
-    <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+    <label for="admin1">Username</label>
+    <input id="admin1" type="text" placeholder="Enter username" autocomplete="username" required>
+    <label for="admin2">Password</label>
+    <input id="admin2" type="password" placeholder="Enter password" autocomplete="current-password" required>
     <button type="submit">LOGIN</button>
   </form>
 </section>
@@ -623,8 +632,8 @@ const STORE = {
   currency: "USD"
 };
 
-const ADMIN_USERNAME = "danish";
-const ADMIN_PASSWORD = "danish";
+const ADMIN1 = "danish";
+const ADMIN2 = "danish";
 const PRODUCT_STORAGE_KEY = "danish-center-products";
 
 // Product catalogue
@@ -860,7 +869,7 @@ function renderProducts() {
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "delete-product";
-    deleteButton.textContent = "DELETE PRODUCT";
+    deleteButton.textContent = "REMOVE PRODUCT";
     deleteButton.onclick = () => deleteProduct(p.id);
 
     const editButton = document.createElement("button");
@@ -913,11 +922,11 @@ function showAdminLogin() {
 function loginAdmin(event) {
   event.preventDefault();
 
-  const username = document.getElementById("adminUsername").value.trim();
-  const password = document.getElementById("adminPassword").value;
+  const admin1 = document.getElementById("admin1").value.trim();
+  const admin2 = document.getElementById("admin2").value;
 
-  if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
-    document.getElementById("adminPassword").value = "";
+  if (admin1 !== ADMIN1 || admin2 !== ADMIN2) {
+    document.getElementById("admin2").value = "";
     alert("Incorrect username or password. Product management is unavailable.");
     return;
   }
